@@ -42,7 +42,14 @@ export const LandingPage: React.FC = () => {
             animate={{ opacity: 1, scale: 1 }}
             className="relative"
           >
-            <div className="w-full aspect-[4/3] rounded-lg overflow-hidden shadow-sm bg-slate-100 bg-cover bg-center" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1581578731548-c64695cc6958?auto=format&fit=crop&q=80&w=1000")' }}></div>
+            <div className="w-full aspect-[4/3] rounded-lg overflow-hidden shadow-sm bg-slate-100">
+              <img 
+                src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=1000" 
+                alt="Professional property restoration service" 
+                className="w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+            </div>
             <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-lg shadow-lg flex items-center gap-4 max-w-[240px] border border-slate-100">
               <div className="p-3 bg-blue-50 text-[#2563EB] rounded">
                 <ShieldCheck className="w-6 h-6" />
@@ -129,7 +136,12 @@ export const LandingPage: React.FC = () => {
           ].map((s, i) => (
             <div key={i} className="flex flex-col gap-4 group">
               <div className="w-full aspect-video bg-slate-100 rounded overflow-hidden relative">
-                <div className="w-full h-full bg-cover bg-center transition-transform group-hover:scale-105" style={{ backgroundImage: `url(${s.img})` }}></div>
+                <img 
+                  src={s.img} 
+                  alt={s.title}
+                  className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                  referrerPolicy="no-referrer"
+                />
               </div>
               <div>
                 <h4 className="text-base font-bold text-[#111827]">{s.title}</h4>
